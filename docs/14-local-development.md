@@ -219,7 +219,7 @@ functions only:
 | `format.test.ts` | Relative time, dates, names, deadlines. |
 | `routes.test.ts` | `notificationTarget()` sends each notification type to the right screen, and returns `null` rather than a wrong destination. |
 | `theme.test.ts` | Light and dark palettes have identical keys; `tierForScore()` bands exactly where `private.tier_for_score` does. |
-| `i18n.test.ts` | Catalogue parity across all seven languages — see below. |
+| `i18n.test.ts` | Catalogue parity across all eight languages — see below. |
 
 The theme test is the tripwire for two whole classes of bug — a token added to one palette only,
 and a tier cut-off changed in SQL but not in the client.

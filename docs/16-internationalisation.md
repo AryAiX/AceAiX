@@ -1,6 +1,6 @@
 # 16 — Internationalisation
 
-> How AceAiX speaks seven languages, where a string lives, and the three places it still speaks
+> How AceAiX speaks eight languages, where a string lives, and the three places it still speaks
 > English when it should not.
 >
 > Everything here is in `mobile/`. There is no i18n library — the whole mechanism is
@@ -9,7 +9,7 @@
 
 ---
 
-## 1. The seven languages
+## 1. The eight languages
 
 `mobile/i18n/languages.ts` is the register. Nothing else in the app decides what is shipped.
 
@@ -17,6 +17,7 @@
 |------|------|--------------|-------|
 | `en` | English | English | `ltr` |
 | `ar` | Arabic | العربية | **`rtl`** |
+| `fa` | Persian | فارسی | **`rtl`** |
 | `es` | Spanish | Español | `ltr` |
 | `fr` | French | Français | `ltr` |
 | `de` | German | Deutsch | `ltr` |
@@ -27,7 +28,7 @@
 `resolveDeviceLanguage` are the only accessors; `LanguageCode` is derived from the array, so adding
 a row to it is what makes a language exist as far as TypeScript is concerned.
 
-**Why these seven.** The repository records no written rationale for the exact set, and this document
+**Why these eight.** Persian was added in 2.1.0. The repository records no written rationale for the exact set, and this document
 will not invent one. What can be shown is how the set lines up against the intended market.
 `constants/sports.ts` → `PRIORITY_COUNTRIES` is the launch list, and it leads with the UAE, Saudi
 Arabia, Qatar, Kuwait, Bahrain, Oman, Iran, Egypt, Jordan, Lebanon, Morocco and Tunisia before
@@ -37,6 +38,7 @@ Europe, the Americas, South Asia and West Africa. Mapping the two lists onto eac
 |---|---|
 | Arabic | UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan, Lebanon, Morocco, Tunisia |
 | English | UK, US, Canada, Australia, India, Pakistan, Nigeria, Ghana, South Africa — and the fallback everywhere else |
+| Persian | Iran |
 | French | France, Morocco, Tunisia, Canada |
 | Spanish | Spain, Argentina |
 | German | Germany |
@@ -115,7 +117,7 @@ Lookup, in `i18n/index.tsx`:
 
 ### Loading
 
-English is imported eagerly at module scope. The other six go through `CATALOGUES`, a record of
+English is imported eagerly at module scope. The other seven go through `CATALOGUES`, a record of
 `require`d thunks, resolved lazily in a `useMemo` on `language`:
 
 ```ts
@@ -134,9 +136,11 @@ catalogue degrades to English rather than blanking the interface.
 
 ## 4. The namespace layout
 
-`mobile/i18n/locales/<code>/` holds **17 namespace files plus `index.ts`**, identical in every
-language. The English `index.ts` composes them and exports the type the other six are checked
-against:
+`mobile/i18n/locales/<code>/` holds **35 namespace files plus `index.ts`**, identical in every
+language. The English `index.ts` composes them and exports the type the other seven are checked
+against. The snippet and table below show the original 17; the rest (for example `whatsNew`,
+release notes keyed by version, see [34 §3.2](./34-releasing.md#32-the-release-pr)) follow the
+same pattern:
 
 ```ts
 export const en = { common, language, auth, onboarding, feed, profile, score, progress,
@@ -230,7 +234,7 @@ export const zh = catalogue as Translations;
 ```
 
 The mapped type drops `*_one` from the requirement and leaves **every other key still checked**;
-the `as Translations` at the end is what lets `CATALOGUES` treat all seven uniformly. The file
+the `as Translations` at the end is what lets `CATALOGUES` treat every catalogue uniformly. The file
 carries this explanation in Chinese and in English, because the person most likely to be confused by
 it is the next translator.
 
@@ -379,7 +383,7 @@ The app says so rather than leaving it to be discovered:
 - The same line appears on the first-launch gate and on `/settings/language`, so the fact is visible
   before a choice is made, not only after.
 
-That notice is itself translated, in all seven languages. This is recorded as an accepted decision
+That notice is itself translated, in all eight languages. This is recorded as an accepted decision
 in [15 §3](./15-known-gaps.md).
 
 ---
@@ -466,7 +470,7 @@ English `label` when `params` is absent, which makes the migration lazy.
   and it has no access to the app's catalogues.
 - **The seed data and demo content are English.** Fine locally; worth knowing before a screenshot in
   another language is taken for a store listing.
-- **`language.chooseTitle` and `language.current` are defined in all seven catalogues and used
+- **`language.chooseTitle` and `language.current` are defined in all eight catalogues and used
   nowhere** — the gate hard-codes its heading (§2). Harmless, but the parity test cannot tell a dead
   key from a live one.
 - **Portuguese and Persian are not shipped** although Brazil, Portugal and Iran are all in
@@ -507,7 +511,7 @@ Worked example, adding Portuguese:
 2. Use `{{name}}` for anything variable, and `count` specifically for anything that pluralises —
    `count` is the only variable name the plural lookup inspects.
 3. For a plural, write the English pair `foo_one` / `foo_other`. Do not write a bare `foo` as well.
-4. Add it to the other six. Typecheck (`npm run typecheck`) fails until you do, naming each file.
+4. Add it to the other seven. Typecheck (`npm run typecheck`) fails until you do, naming each file.
 5. If a value is a *stored* value rather than copy — a new sport, a new opportunity type — add the
    key **and** the entry in the matching map in `constants/sports.ts` (§7).
 6. If the string is produced outside React, use `tr(key, 'English fallback')` and keep the fallback
@@ -522,5 +526,5 @@ Worked example, adding Portuguese:
 - [14 — Local Development](./14-local-development.md) §4.3–4.4 — running the i18n test and the
   multilingual walkthrough.
 - [15 — Known gaps](./15-known-gaps.md) — §11 above, in the product-wide list.
-- [13 — Store Submission](./13-store-submission.md) §4.1 — declaring the seven languages in both
+- [13 — Store Submission](./13-store-submission.md) §4.1 — declaring the eight languages in both
   stores.

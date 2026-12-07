@@ -12,7 +12,8 @@ Operated by AryAiX, Dubai, UAE.
 | Directory | What it is |
 |-----------|------------|
 | `mobile/` | The 1.0 product: a React Native / Expo Router app (iOS, Android, web export). Rebuilt from scratch; this is where new work happens. |
-| `web/`    | The earlier React + Vite SPA — public marketing pages and the admin/moderation portal. Still the only place moderation queues and verification decisions are handled. |
+| `web/`    | The earlier React + Vite SPA — public marketing pages and the first admin/moderation portal. Built and tested in CI, but not deployed by it. |
+| `admin/`  | The admin console at `admin.aceaix.com`: reports, account approval, content, users, youth safety, audit log. Vite + React, calling `admin_*` RPCs that check `private.is_admin()`. See [`admin/README.md`](admin/README.md). |
 | `supabase/` | The single backend both clients share: Postgres schema, RLS, RPCs and triggers as ordered migrations, plus edge functions, seeds and a SQL test suite. |
 | `tools/local-supabase/` | A Docker-free local backend — PostgreSQL + PostgREST + a small auth/storage shim — so the whole stack runs on a laptop or in CI. |
 | `docs/` | Engineering documentation. Start at [`docs/README.md`](docs/README.md). |
@@ -44,8 +45,27 @@ local harness: [`docs/14-local-development.md`](docs/14-local-development.md).
 | The score | [`docs/11-talent-score.md`](docs/11-talent-score.md) |
 | Anything touching a minor | [`docs/12-youth-safety.md`](docs/12-youth-safety.md) — read this before changing messaging, discovery or profile reads |
 | Schema and RLS | [`docs/03-data-model.md`](docs/03-data-model.md) |
-| Shipping a build | [`docs/13-store-submission.md`](docs/13-store-submission.md) |
+| Releasing | [`docs/34-releasing.md`](docs/34-releasing.md) — environments, what CI deploys, the store release routine |
+| Store submission checklist | [`docs/13-store-submission.md`](docs/13-store-submission.md) |
 | What is still missing | [`docs/15-known-gaps.md`](docs/15-known-gaps.md) — one prioritised list, with owners |
+
+## Releasing
+
+`main` is the only long-lived branch, and merging to it is a production release.
+
+- **Pull request.** Once CI is green, its migrations are applied to the **dev**
+  database and the app is deployed to `dev.aceaix.com`.
+- **Merge to `main`.** Once CI is green, migrations are applied to **prd**
+  (`aceaix-v2`), the app is deployed to `app.aceaix.com` and the admin console
+  to `admin.aceaix.com`.
+- **iOS and Android** are released by hand. Open a `release/X.Y.Z` PR that bumps
+  `mobile/app.json` and adds What's New notes in all eight languages. After it
+  merges, build with `eas build -p all -e production` and submit to both stores.
+  When each store goes live, raise that platform's `latest` version in
+  `platform_settings` on prd and post in `#aceaix`.
+
+The full routine, with commands and known store quirks, is in
+[`docs/34-releasing.md`](docs/34-releasing.md).
 
 ## Where we stand on young users
 

@@ -23,10 +23,10 @@ subtitle does that job and a name plus tagline reads as keyword stuffing.
 
 **Primary language**: English (U.K.)
 
-**Localisations** — the app ships seven languages (`mobile/i18n/languages.ts`), and App Store
+**Localisations** — the app ships eight languages (`mobile/i18n/languages.ts`), and App Store
 Connect has no separate "supported languages" field: the set of localisations added to the version
-*is* the declaration. Add all six alongside the primary, or the app will not surface for those
-locales in search.
+*is* the declaration. Add every one Apple offers alongside the primary, or the app will not surface
+for those locales in search. Persian is not in Apple's localisation list at the time of writing.
 
 | In the app | Add this localisation |
 |---|---|

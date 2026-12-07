@@ -1,6 +1,6 @@
 # AceAiX mobile
 
-The AceAiX app: React Native 0.81 + Expo SDK 54, Expo Router, TypeScript. One codebase for iOS,
+The AceAiX app: React Native 0.88 + Expo SDK 58, Expo Router, TypeScript. One codebase for iOS,
 Android and a web export (the web export is what the end-to-end walkthrough drives).
 
 Architecture and the reasoning behind it: [`../docs/10-mobile-app.md`](../docs/10-mobile-app.md).
@@ -16,8 +16,7 @@ Architecture and the reasoning behind it: [`../docs/10-mobile-app.md`](../docs/1
   needed, see [`../docs/14-local-development.md`](../docs/14-local-development.md)) or a hosted
   Supabase project with every migration in `../supabase/migrations` applied.
 - To run on a phone: **Expo Go** from the App Store or Play Store. Nothing else is required —
-  there is no custom native code, and `react-native-reanimated` is stubbed out precisely so
-  Expo Go works (see Conventions).
+  there is no custom native code.
 
 **Environment**
 
@@ -34,7 +33,8 @@ cp .env.example .env
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Local: the key `start.sh` prints. Hosted: the same page → `anon` / publishable key. Never the service-role key. |
 
 `app.config.js` copies both into `expo.extra` at build time so they survive an EAS build;
-`lib/supabase.ts` reads `extra` first and falls back to the environment. If either is missing or
+`lib/supabase.ts` prefers the bundled `EXPO_PUBLIC_*` value and falls back to `extra`, which
+can be a stale snapshot from the last native build. If either is missing or
 malformed the app renders `components/common/ConfigMissing.tsx` at startup instead of letting
 every screen fail one at a time with a network error.
 
@@ -66,7 +66,7 @@ Native builds go through EAS: `npm run build:ios`, `npm run build:android` (prof
 | `app/_layout.tsx` | The provider stack and **the only routing gate in the app**. |
 | `components/ui/` | The design-system kit: `Button`, `Card`, `Screen`, `Text`, `Input`, `Sheet`, `Toast`, `ScoreRing`, `Tappable`, `AnimatedNumber`, loading/empty/error states. Import from `@/components/ui`. |
 | `components/<feature>/` | Feature components (`feed`, `profile`, `discover`, `messaging`, `opportunities`, `settings`, `onboarding`, `celebrate`, `common`) — composed from the kit, never from raw styles. |
-| `i18n/` | `languages.ts` (the seven shipped languages), `index.tsx` (`I18nProvider`, `useT`, plurals, RTL) and `locales/<code>/` — 17 namespace files per language, English typed as the source of truth. See [`../docs/16-internationalisation.md`](../docs/16-internationalisation.md). |
+| `i18n/` | `languages.ts` (the eight shipped languages), `index.tsx` (`I18nProvider`, `useT`, plurals, RTL) and `locales/<code>/` — 35 namespace files per language, English typed as the source of truth. See [`../docs/16-internationalisation.md`](../docs/16-internationalisation.md). |
 | `theme/tokens.ts` | Colour palettes (light **and** dark), spacing, radii, type scale, tier ramp. The only file allowed to contain a hex value. |
 | `theme/ThemeProvider.tsx` | `useTheme()`, `useThemedStyles()`, and the persisted light/dark/system preference. |
 | `lib/api.ts` | The shared data layer — every call the whole app makes. |
@@ -81,7 +81,7 @@ Native builds go through EAS: `npm run build:ios`, `npm run build:android` (prof
 | `hooks/` | `useAsync` / `useAction` — the data-fetching primitives — plus `usePushNotifications` and `useReducedMotion`. |
 | `types/models.ts` | TypeScript shapes mirroring the RPC signatures in `supabase/migrations`, one for one. |
 | `constants/sports.ts` | The sport catalogue: positions and the metrics scouts filter on. |
-| `stubs/` | The `react-native-reanimated` no-op (see below). |
+| `stubs/` | `lucide-pkg`, the slimmed icon package `metro.config.js` resolves `lucide-react-native` to. |
 | `tests/` | `tests/unit/` (Vitest) and `tests/e2e/walkthrough.mjs` (signed-in Playwright tour). |
 
 ---
@@ -128,7 +128,7 @@ each other is what produced the loops in the previous build.
 `types/models.ts` in the same commit. The type is the contract the UI is written against.
 
 **Never hardcode a user-visible string.** `const t = useT()`, then `t('feed.emptyTitle')`. New
-strings are born in `i18n/locales/en/` and typechecking fails until the other six have them. Values
+strings are born in `i18n/locales/en/` and typechecking fails until the other seven have them. Values
 that are *stored* — a sport, a level, an opportunity type — stay English in the database and are
 translated only at the label, through the helpers in `constants/sports.ts`. Outside React, use
 `tr(key, 'English fallback')` from `lib/i18n-bridge.ts`.
@@ -152,9 +152,9 @@ loop something to demand attention. The full convention is in
 | Walkthrough | `npm run test:walkthrough` | Exports the web build, signs in as a demo account and directly visits 28 URLs, failing on a console error, missing expected string, or nearly empty render. This is a smoke tour, **not** proof of web parity: the exhaustive 54-screen/state/action release inventory is `tests/parity/screenManifest.ts`. Screenshots land in `tests/e2e/shots/`. Requires the local backend. |
 | Database | `npm run db:test` | Runs `../supabase/tests/run-all.sh`: applies every migration to a throwaway database, then asserts the safety and scoring rules in SQL. |
 
-**`npx vitest run tests/unit/i18n.test.ts`** measures all six translated catalogues against English
+**`npx vitest run tests/unit/i18n.test.ts`** measures all seven translated catalogues against English
 and reports, per language: keys missing or unknown; whether it supplies exactly the plural
-categories `Intl.PluralRules` says its grammar has (two for German, three for Spanish and French,
+categories `Intl.PluralRules` says its grammar has (two for German and Persian, three for Spanish and French,
 four for Russian, six for Arabic, one for Chinese); blank values; any `{{placeholder}}` dropped or
 renamed in translation; and whether a namespace looks like it was copied across without being
 translated. It also checks the English catalogue itself for blanks and for `${…}` template literals

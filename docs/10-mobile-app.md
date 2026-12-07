@@ -11,7 +11,7 @@
 
 ## 1. Stack
 
-React Native 0.81 · Expo SDK 54 (New Architecture on) · Expo Router 6 (file-based routing) ·
+React Native 0.88 · Expo SDK 58 (New Architecture on) · Expo Router 58 (file-based routing) ·
 TypeScript, strict · `@supabase/supabase-js` 2 · `lucide-react-native` for icons ·
 `react-native-svg` for the score ring and sparkline.
 
@@ -415,7 +415,7 @@ emulator/device and exercise tab navigation, a modal, and an interactive back ge
 | `/settings/guardian` | Three different screens behind one route: a minor requesting/withdrawing consent, a guardian seeing the children linked to them — with a `ConversationOverview` per granted, messaging-enabled link showing who the young person is talking to and how much, never what was said — and an adult being told it does not apply. |
 | `/settings/scouting` | A recruiter's saved match preferences — what drives "Matched for you". |
 | `/settings/appearance` | Light / dark / system, previewed with a live miniature feed card built from the theme rather than a screenshot. |
-| `/settings/language` | The seven languages, using the same `LanguageList` as the first-launch gate. The choice applies immediately; switching into or out of Arabic changes the layout direction and asks for a restart, because React Native applies direction natively. Also states that the four legal documents are English only. See [16](./16-internationalisation.md). |
+| `/settings/language` | The eight languages, using the same `LanguageList` as the first-launch gate. The choice applies immediately; switching into or out of Arabic or Persian changes the layout direction and asks for a restart, because React Native applies direction natively. Also states that the four legal documents are English only. See [16](./16-internationalisation.md). |
 | `/settings/delete-account` | Irreversible deletion via `delete_own_account`, with confirmation. |
 | `/legal/terms`, `/legal/privacy`, `/legal/guidelines`, `/legal/child-safety` | The four published documents, shipped as strings in `lib/legal/` so a reviewer can read them with no network and the shipped copy can never disagree with the shipped build. |
 | `/+not-found` | Unknown path. |
