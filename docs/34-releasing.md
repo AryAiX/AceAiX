@@ -99,6 +99,10 @@ Then, on that branch:
   first launch after updating (`mobile/lib/appVersion.ts`). Typecheck fails if a
   catalogue is missing keys.
 
+- `cd mobile && npx expo install --fix`. CI's `npm run doctor` fails as soon as
+  Expo publishes a patch newer than the installed one, even on a docs-only PR,
+  so release PRs (2.0.8, 2.1.0) carry the patch updates.
+
 Open the PR as `Release X.Y.Z`. Its body lists the PRs it carries, one line
 each, and ends with `Closes #N` for each. Wait for CI, then
 `gh pr merge <n> --merge --delete-branch`. That deploys prd (§2).
