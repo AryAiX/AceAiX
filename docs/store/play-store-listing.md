@@ -95,16 +95,17 @@ Child safety: safety@aceaix.com
 
 ---
 
-### 1.1 Translations — declare the seven languages
+### 1.1 Translations — declare the eight languages
 
 Main store listing → **Manage translations** → *Add your own translation language*. The app ships
-seven languages (`mobile/i18n/languages.ts`); Play does not infer them from the bundle, and a
+eight languages (`mobile/i18n/languages.ts`); Play does not infer them from the bundle, and a
 language you do not add here is a locale the app will not surface for in Play search.
 
 | In the app | Play language |
 |---|---|
 | English (default) | English (United Kingdom) – `en-GB` |
-| Arabic — the only right-to-left language | Arabic – `ar` |
+| Arabic — right-to-left | Arabic – `ar` |
+| Persian — right-to-left | Persian – `fa` |
 | Spanish | Spanish (Spain) – `es-ES` |
 | French | French – `fr-FR` |
 | German | German – `de-DE` |

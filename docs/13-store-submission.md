@@ -136,11 +136,11 @@ be set separately.
 
 ### 1.2 Migrations
 
-- [ ] `supabase db push --include-all` against the production project. V2 adds
-      migrations whose timestamps precede migrations already applied from 1.0.2,
-      so plain `supabase db push` can leave them unapplied. The head migration is
-      `supabase/migrations/20260913000001_account_data_export.sql`; verify that
-      `20260910000001_source_review_security_hardening.sql` is included too.
+- [ ] Migrations are applied by CI, not by hand: a green push to `main` runs
+      `tools/ci/apply-hosted-migrations.sh` against prd, which applies every file
+      whose version is missing, oldest first, regardless of timestamp order (see
+      [34 §2](./34-releasing.md#2-what-ci-ships-by-itself)). Confirm the run
+      succeeded before submitting a build that depends on a new migration.
 - [ ] Before pushing, export `applications(id, status)`. An earlier draft rewrote
       `accepted` to `invited`; the corrected migration is additive and never does
       that. If the draft already ran in an environment, only that pre-deploy export
@@ -388,8 +388,8 @@ Do not put a minor's face in a screenshot unless you hold a written release for 
 Use the seeded adult accounts.
 
 Screenshots are **per-localisation** in both stores, so the six above are needed once per language
-you declare in §4.1 — or, at minimum, once in English and once in Arabic, since Arabic is the only
-right-to-left layout and is the fastest way to show a reviewer the localisation is real. The
+you declare in §4.1 — or, at minimum, once in English and once in Arabic, since Arabic is one of
+the two right-to-left layouts (with Persian) and is the fastest way to show a reviewer the localisation is real. The
 walkthrough can produce a consistent set on demand:
 `node tests/e2e/walkthrough.mjs --lang ar --scheme light` writes
 `mobile/tests/e2e/shots/light-athlete-ar-*.png`. Those are 414 × 896 web-export shots — fine for
@@ -428,9 +428,9 @@ captures.
 
 ---
 
-### 4.1 Declaring the seven languages
+### 4.1 Declaring the eight languages
 
-The app ships **seven** languages (`mobile/i18n/languages.ts`). Both stores let you declare which,
+The app ships **eight** languages (`mobile/i18n/languages.ts`). Both stores let you declare which,
 and neither infers it from the binary — an undeclared language means the app does not surface for
 that locale in search and the store page shows the English listing to everyone. This step is easy to
 forget because nothing fails without it.
@@ -439,6 +439,7 @@ forget because nothing fails without it.
 |---|---|---|---|
 | `en` | English | English (U.K.) — the primary; leave as-is | English (United Kingdom) – `en-GB` |
 | `ar` | Arabic | Arabic | Arabic – `ar` |
+| `fa` | Persian | Not in Apple's localisation list at the time of writing; check the selector | Persian – `fa` |
 | `es` | Spanish | Spanish (Spain) | Spanish (Spain) – `es-ES` |
 | `fr` | French | French | French – `fr-FR` |
 | `de` | German | German | German – `de-DE` |
@@ -447,7 +448,7 @@ forget because nothing fails without it.
 
 **App Store Connect.** App Store Connect has no "supported languages" checkbox: the set of
 **localisations added to the version** *is* the declaration. On the version page, use the language
-selector at the top to add each of the six above; each one then needs at least a name, subtitle,
+selector at the top to add each of the non-English languages above that Apple offers; each one then needs at least a name, subtitle,
 description, keywords and screenshots before the version can be submitted. Apple falls back to the
 primary language for any field left empty in a localisation.
 
@@ -456,9 +457,9 @@ Adding a language creates a listing you can fill in; Play will also offer machin
 **do not accept it** for a product aimed at minors, where the safety wording is the part that must
 be exact.
 
-- [ ] **Add all six non-English localisations in App Store Connect.**
-- [ ] **Add all six translation languages in the Play Console.**
-- [ ] Take at least one screenshot set in **Arabic** — it is the only right-to-left language, and a
+- [ ] **Add every non-English localisation App Store Connect offers.**
+- [ ] **Add all seven translation languages in the Play Console.**
+- [ ] Take at least one screenshot set in **Arabic** — a right-to-left language, and a
       mirrored screenshot is the fastest way for a reviewer to see the app really is localised.
       Screenshots are per-localisation in both stores.
 

@@ -29,7 +29,7 @@ specifications and reconciles it with the existing **Bolt prototype** (the visua
 | 13 | [`13-store-submission.md`](./13-store-submission.md) | App Store / Play submission checklist, compliance items, and the listing copy in [`store/`](./store/) | Eng leads + Product |
 | 14 | [`14-local-development.md`](./14-local-development.md) | Running the whole stack locally without Docker; the four test suites; what the harness deliberately is not | Eng |
 | 15 | [`15-known-gaps.md`](./15-known-gaps.md) | One prioritised list of everything still open — before submission, before scale, accepted for now — each with an owner | Everyone |
-| 16 | [`16-internationalisation.md`](./16-internationalisation.md) | The seven languages: the first-launch gate, catalogue layout, plurals via `Intl.PluralRules`, the translator bridge, RTL and the restart, the English-only legal documents, and the strings SQL still composes in English | Mobile + Product |
+| 16 | [`16-internationalisation.md`](./16-internationalisation.md) | The eight languages: the first-launch gate, catalogue layout, plurals via `Intl.PluralRules`, the translator bridge, RTL and the restart, the English-only legal documents, and the strings SQL still composes in English | Mobile + Product |
 | 17 | [`17-engagement.md`](./17-engagement.md) | Streaks, the nineteen achievements and their exact conditions, how a celebration is queued and shown once, the animation and reduce-motion conventions, and the ethical line — no coins, no urgency, no loss-framing | Mobile + Product |
 | 18 | [`18-preview-build.md`](./18-preview-build.md) | The single-file preview: what it is and is not, how the recording and replay layer work, and the icon-barrel change that took 1.8 MB out of every build | Mobile |
 | 19 | [`19-discovery-features.md`](./19-discovery-features.md) | Fandom, weekly challenges, the profile-views digest, the score simulator and the player card — and why none of them moved the Talent Score | Mobile + Backend |
@@ -57,7 +57,7 @@ the mobile client, 10–23 win; for schema and RLS baseline, 03 and 06 still app
 
 Two places where 01–09 are now specifically out of date on language: `01` says "Launch languages:
 English (default); Arabic + full RTL in Phase 2" and `08` plans `react-i18next` — the app ships
-seven languages today, with no i18n library. See 16.
+eight languages today (Arabic and Persian right-to-left), with no i18n library. See 16.
 
 ## Reading order
 
@@ -67,7 +67,7 @@ seven languages today, with no i18n library. See 16.
 - **Working on the score?** [11](./11-talent-score.md), then
   `supabase/migrations/20260904000001_talent_score.sql`.
 - **Adding or changing any user-visible string?** [16](./16-internationalisation.md) §13 first —
-  strings are born in English and typechecking fails until the other six catalogues have them.
+  strings are born in English and typechecking fails until the other seven catalogues have them.
 - **Touching streaks, achievements or an animation?** [17](./17-engagement.md), and the header of
   `supabase/migrations/20260904000011_streaks_and_achievements.sql`.
 - **Touching meetups, the age gate or translation?** [21](./21-meetups-and-translation.md) —

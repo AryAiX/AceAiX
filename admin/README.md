@@ -30,8 +30,9 @@ When a user is suspended, they are signed out (their `auth.sessions` are deleted
 
 ## Deploy (for Tooraj / Abud)
 
-1. Merge the branch. Apply the migration: `supabase db push`, or run
-   `supabase/migrations/20261013000002_admin_console.sql`. It must run **after** the six migrations already in `HANDOVER.md`.
+1. Merge to `main`. CI applies the admin migrations to prd and deploys this console to
+   `admin.aceaix.com` (`deploy-admin` in `.github/workflows/ci.yml`; see
+   [`../docs/34-releasing.md`](../docs/34-releasing.md)). Steps 3 to 5 are only for a manual deploy.
 2. Make sure there is a super admin. If there is none, run from `web/`:
    `SB_URL=… SB_SVC=<service_role> SUPER_ADMIN_EMAIL=… SUPER_ADMIN_PASSWORD=… npm run create:super-admin`.
 3. Open `admin/` and copy `.env.example` to `.env`. Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Use the same values as the mobile app.
