@@ -122,11 +122,11 @@ into the binary. The production values come from the EAS `production`
 environment, which holds `EXPO_PUBLIC_SUPABASE_URL` and
 `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
 
-`EXPO_PUBLIC_WEB_APP_URL` is **not** set there, so store builds fall back to
-`https://dev.aceaix.com` (`mobile/lib/webLinks.ts`). Share links for profiles,
-posts, reels and opportunities therefore point at the dev app and the dev
-database. Setting it to `https://app.aceaix.com` takes effect from the next
-build; `tests/unit/webLinks.test.ts` asserts the dev default.
+Share links (profiles, posts, reels, opportunities) use the site's own address
+on the web and `https://app.aceaix.com` in a store build
+(`mobile/lib/webLinks.ts`). `EXPO_PUBLIC_WEB_APP_URL` overrides both and is
+normally unset. Store builds up to 2.1.1 shared `dev.aceaix.com` links; the app
+still reads those as cards in chat.
 
 `eas.json` sets `appVersionSource: "remote"` and `autoIncrement: true`, so EAS
 picks the next build number. The checked-in `buildNumber` / `versionCode` in

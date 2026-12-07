@@ -1,7 +1,31 @@
+const PRODUCTION_ORIGIN = 'https://app.aceaix.com';
+const DEVELOPMENT_ORIGIN = 'https://dev.aceaix.com';
+
 const configuredOrigin = process.env.EXPO_PUBLIC_WEB_APP_URL?.trim();
 
-/** The browser host for the shared V2 product during staging. */
-export const WEB_APP_ORIGIN = (configuredOrigin || 'https://dev.aceaix.com').replace(/\/$/, '');
+/**
+ * A release build on a phone has a `window` without a `location`, so this
+ * must not assume either exists.
+ */
+function browserOrigin(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const origin = window.location?.origin;
+  return origin?.startsWith('http') ? origin : undefined;
+}
+
+/**
+ * The host the app's share links point at. On the web it is the site the
+ * person is on, so dev shares dev links and prd shares prd links. A store
+ * build has no browser address and talks to the prd database, so it shares
+ * the prd app.
+ */
+export const WEB_APP_ORIGIN = (configuredOrigin || browserOrigin() || PRODUCTION_ORIGIN).replace(
+  /\/$/,
+  '',
+);
+
+/** Links already sent in prd chats can carry the dev host with a prd id. */
+const KNOWN_ORIGINS = Array.from(new Set([WEB_APP_ORIGIN, PRODUCTION_ORIGIN, DEVELOPMENT_ORIGIN]));
 
 export function webAppLink(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
@@ -29,8 +53,9 @@ const ID = '[0-9a-fA-F-]{8,}';
 export function parseSharedLink(text: string | null | undefined): SharedLink | null {
   if (!text) return null;
   const trimmed = text.trim();
-  if (!trimmed.startsWith(WEB_APP_ORIGIN)) return null;
-  const path = trimmed.slice(WEB_APP_ORIGIN.length);
+  const origin = KNOWN_ORIGINS.find((o) => trimmed.startsWith(`${o}/`));
+  if (!origin) return null;
+  const path = trimmed.slice(origin.length);
   const post = new RegExp(`^/post/(${ID})/?$`).exec(path);
   if (post) return { kind: 'post', id: post[1] };
   const clip = new RegExp(`^/clip/(${ID})/?$`).exec(path);
