@@ -274,8 +274,10 @@ eas env:create --name EXPO_PUBLIC_SUPABASE_ANON_KEY  --value <publishable key>  
 
 ### 2.1 Version and build-number policy
 
-- `mobile/app.json` → `version` is the **marketing version** (`2.0.0`) shown in both
-  stores. Bump it by hand for every release you want users to see as new.
+- `mobile/app.json` → `version` is the **marketing version** shown in both
+  stores. Bump it by hand for every store release; Apple will not take a second
+  release under a version that is already live. The routine is in
+  [`34-releasing.md`](./34-releasing.md).
 - `mobile/eas.json` → `cli.appVersionSource: "remote"` means **EAS owns the build
   number**. The checked-in `ios.buildNumber` and `android.versionCode` are fallback
   values; EAS remote versions take precedence for production builds.

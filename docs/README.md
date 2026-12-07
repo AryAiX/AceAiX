@@ -47,6 +47,7 @@ specifications and reconciles it with the existing **Bolt prototype** (the visua
 | 31 | [`31-club-pages.md`](./31-club-pages.md) | Club and academy pages — sign-up wizard, verification, the page team, posts, announcements, matches with a live score, squads and the youth naming rule, events, awards | Mobile + Backend + Admin |
 | 32 | [`32-sport-fit.md`](./32-sport-fit.md) | Sport Fit — a 22-statement mindset questionnaire, server-side matching against what twelve sports ask of a player's mind (plus Game Intelligence signals), the top three sports with reasons, the separate guardian "mindset" scope, privacy and deletion | Mobile + Backend |
 | 33 | [`33-invites.md`](./33-invites.md) | Invites — a personal link from the profile, who invited whom, a private circle, 1 token (in-app points) per 10 friends who finish onboarding, public tier badge, admin revoke | Mobile + Backend + Admin |
+| 34 | [`34-releasing.md`](./34-releasing.md) | Environments (dev and prd), what CI deploys on a PR and on `main`, the store release routine, running SQL on a hosted project, release history | Eng leads |
 
 **01–09 describe the original web-first plan** and the React SPA in `web/`, which is now the
 marketing and admin surface. **10–24 describe the product as it stands** after the September 2026
